@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Product details, specifications, and reviews">
+    <title>Product Details - CYBERTECH</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@700;800;900&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/main.css">
+
+    <style>
+        .product-detail-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: calc(var(--header-height) + 2rem);
+            margin-bottom: 3rem;
+        }
+
+        .image-gallery {
+            position: sticky;
+            top: calc(var(--header-height) + 2rem);
+            height: fit-content;
+        }
+
+        .main-image {
+            width: 100%;
+            aspect-ratio: 1;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            margin-bottom: 1rem;
+            position: relative;
+            overflow: hidden;
+            cursor: zoom-in;
+        }
+
+        .main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .main-image:hover img {
+            transform: scale(1.1);
+        }
+
+        .thumbnail-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+        }
+
+        .thumbnail {
+            aspect-ratio: 1;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: var(--transition-base);
+        }
+
+        .thumbnail:hover,
+        .thumbnail.active {
+            border-color: var(--neon-cyan);
+            box-shadow: var(--glow-cyan);
+        }
+
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        .specs-table tr {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .specs-table td {
+            padding: 1rem 0;
+        }
+
+        .specs-table td:first-child {
+            color: var(--text-secondary);
+            font-weight: 600;
+            width: 40%;
+        }
+
+        .specs-table td:last-child {
+            color: var(--text-primary);
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            padding: 0.5rem;
+            background: var(--bg-glass);
+            width: fit-content;
+        }
+
+        .quantity-btn {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-secondary);
+            border: none;
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: var(--transition-base);
+            font-size: 1.25rem;
+        }
+
+        .quantity-btn:hover {
+            background: var(--neon-cyan);
+            color: var(--bg-primary);
+        }
+
+        .quantity-value {
+            min-width: 50px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.125rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .tab {
+            padding: 0.75rem 1.5rem;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-family: var(--font-primary);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-base);
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+        }
+
+        .tab:hover,
+        .tab.active {
+            color: var(--text-primary);
+            border-bottom-color: var(--neon-cyan);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @media (max-width: 1024px) {
+            .product-detail-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .image-gallery {
+                position: static;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <div id="header-container"></div>
+
+    <div class="container">
+        <!-- Breadcrumb -->
+        <div style="margin-top: calc(var(--header-height) + 1rem); margin-bottom: 1rem;">
+            <a href="index.html" style="color: var(--text-muted);">Home</a>
+            <span style="color: var(--text-muted); margin: 0 0.5rem;">/</span>
+            <a href="shop.html" style="color: var(--text-muted);">Shop</a>
+            <span style="color: var(--text-muted); margin: 0 0.5rem;">/</span>
+            <span id="breadcrumb-category" style="color: var(--text-muted);">Product</span>
+            <span style="color: var(--text-muted); margin: 0 0.5rem;">/</span>
+            <span id="breadcrumb-name" style="color: var(--text-primary);">Loading...</span>
+        </div>
+
+        <div class="product-detail-container">
+            <!-- Image Gallery -->
+            <div class="image-gallery">
+                <div class="main-image" id="main-image">
+                    <div class="skeleton" style="width: 100%; height: 100%;"></div>
+                </div>
+                <div class="thumbnail-grid" id="thumbnail-grid">
+                    <div class="thumbnail skeleton"></div>
+                    <div class="thumbnail skeleton"></div>
+                    <div class="thumbnail skeleton"></div>
+                    <div class="thumbnail skeleton"></div>
+                </div>
+            </div>
+
+            <!-- Product Info -->
+            <div class="product-info-section">
+                <div id="product-badge-container"></div>
+
+                <div style="margin-bottom: 0.5rem;">
+                    <span id="product-category"
+                        style="color: var(--text-accent); font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Loading...</span>
+                </div>
+
+                <h1 id="product-name" style="margin-bottom: 1rem; font-size: clamp(1.75rem, 4vw, 2.5rem);">Loading...
+                </h1>
+
+                <div class="product-rating" style="margin-bottom: 1.5rem;" id="product-rating">
+                    <div class="skeleton skeleton-text" style="width: 150px;"></div>
+                </div>
+
+                <div style="margin-bottom: 2rem;">
+                    <div id="product-price" style="
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+          ">$0.00</div>
+                    <div id="product-price-original"></div>
+                </div>
+
+                <div id="product-description" style="
+          color: var(--text-secondary);
+          font-size: 1.125rem;
+          line-height: 1.8;
+          margin-bottom: 2rem;
+        ">
+                    <div class="skeleton skeleton-text"></div>
+                    <div class="skeleton skeleton-text"></div>
+                </div>
+
+                <!-- Tags -->
+                <div id="product-tags" style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem;">
+                    <!-- Tags will be loaded -->
+                </div>
+
+                <!-- Stock Status -->
+                <div id="stock-status" style="margin-bottom: 1.5rem;">
+                    <span style="
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: var(--radius-sm);
+            color: var(--neon-green);
+            font-weight: 600;
+          ">
+                        <span>✓</span> In Stock
+                    </span>
+                </div>
+
+                <!-- Quantity Selector -->
+                <div style="margin-bottom: 2rem;">
+                    <label
+                        style="display: block; margin-bottom: 0.75rem; color: var(--text-secondary); font-weight: 600;">Quantity</label>
+                    <div class="quantity-selector">
+                        <button class="quantity-btn" onclick="updateQuantity(-1)">−</button>
+                        <span class="quantity-value" id="quantity">1</span>
+                        <button class="quantity-btn" onclick="updateQuantity(1)">+</button>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div style="display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;">
+                    <button class="btn btn-primary btn-lg" id="add-to-cart-btn" onclick="addToCart()"
+                        style="flex: 1; min-width: 200px; gap: 0.75rem;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                            style="width: 20px; height: 20px;">
+                            <path d="M12 5v14M5 12h14"></path>
+                        </svg>
+                        Add to Cart
+                    </button>
+                    <button class="btn btn-secondary" onclick="toggleWishlist()" id="wishlist-btn">
+                        🤍 Wishlist
+                    </button>
+                </div>
+
+                <!-- Additional Info -->
+                <div class="card card-glass" style="padding: 1.5rem;">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                        <span style="font-size: 1.5rem;">🚚</span>
+                        <div>
+                            <div style="font-weight: 600; margin-bottom: 0.25rem;">Free Shipping</div>
+                            <div style="color: var(--text-secondary); font-size: 0.95rem;">On orders over $150</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                        <span style="font-size: 1.5rem;">🔄</span>
+                        <div>
+                            <div style="font-weight: 600; margin-bottom: 0.25rem;">30-Day Returns</div>
+                            <div style="color: var(--text-secondary); font-size: 0.95rem;">Easy returns with no
+                                questions</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <span style="font-size: 1.5rem;">🛡️</span>
+                        <div>
+                            <div style="font-weight: 600; margin-bottom: 0.25rem;">Warranty Included</div>
+                            <div style="color: var(--text-secondary); font-size: 0.95rem;">Full manufacturer warranty
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs Section -->
+        <div style="margin-bottom: 4rem;">
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('specifications')">Specifications</button>
+                <button class="tab" onclick="switchTab('description')">Description</button>
+                <button class="tab" onclick="switchTab('reviews')">Reviews</button>
+            </div>
+
+            <div class="tab-content active" id="tab-specifications">
+                <h3 style="margin-bottom: 1.5rem;">Technical Specifications</h3>
+                <table class="specs-table" id="specs-table">
+                    <!-- Specs will be loaded -->
+                </table>
+            </div>
+
+            <div class="tab-content" id="tab-description">
+                <h3 style="margin-bottom: 1.5rem;">Product Description</h3>
+                <div id="full-description" style="color: var(--text-secondary); line-height: 1.8; font-size: 1.05rem;">
+                    <!-- Description will be loaded -->
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab-reviews">
+                <h3 style="margin-bottom: 1.5rem;">Customer Reviews</h3>
+                <div style="color: var(--text-secondary);">
+                    <p>Reviews feature coming soon. This is a demo project.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Products -->
+        <section style="margin-bottom: 4rem;">
+            <h2 class="section-title" style="margin-bottom: 2rem;">Related Products</h2>
+            <div class="grid grid-4" id="related-products">
+                <!-- Related products will be loaded -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <div id="footer-container"></div>
+
+    <!-- Scripts -->
+    <script src="js/products.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/components.js"></script>
+    <script>
+        // Initialize page
+        document.getElementById('header-container').innerHTML = createHeader();
+        document.getElementById('footer-container').innerHTML = createFooter();
+
+        let currentProduct = null;
+        let currentQuantity = 1;
+
+        // Get product ID from URL
+        function getProductId() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('id');
+        }
+
+        // Load product details
+        function loadProduct() {
+            const productId = getProductId();
+            currentProduct = getProduct(productId);
+
+            if (!currentProduct) {
+                document.body.innerHTML = `
+          <div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center;">
+            <div>
+              <h1 style="font-size: 3rem; margin-bottom: 1rem;">404</h1>
+              <p style="color: var(--text-secondary); margin-bottom: 2rem;">Product not found</p>
+              <a href="shop.html" class="btn btn-primary">Back to Shop</a>
+            </div>
+          </div>
+        `;
+                return;
+            }
+
+            // Update page title
+            document.title = `${currentProduct.name} - CYBERTECH`;
+
+            // Breadcrumb
+            document.getElementById('breadcrumb-category').textContent = currentProduct.category;
+            document.getElementById('breadcrumb-name').textContent = currentProduct.name;
+
+            // Badge
+            if (currentProduct.badge) {
+                document.getElementById('product-badge-container').innerHTML = `
+          <div class="product-badge badge-${currentProduct.badge}" style="position: static; margin-bottom: 1rem;">
+            ${currentProduct.badge}
+          </div>
+        `;
+            }
+
+            // Basic info
+            document.getElementById('product-category').textContent = currentProduct.category;
+            document.getElementById('product-name').textContent = currentProduct.name;
+            document.getElementById('product-rating').innerHTML = `
+        <div class="stars">${generateStars(currentProduct.rating)}</div>
+        <span>${currentProduct.rating}</span>
+        <span class="rating-count">(${currentProduct.reviews} reviews)</span>
+      `;
+
+            // Price
+            document.getElementById('product-price').textContent = formatPrice(currentProduct.price);
+            document.getElementById('product-price-original').innerHTML = '';
+
+            // Description
+            document.getElementById('product-description').textContent = currentProduct.description;
+            document.getElementById('full-description').innerHTML = `
+        <p>${currentProduct.description}</p>
+        <p style="margin-top: 1rem;">This is a demo product listing. In a real store, this section would contain detailed product information, features, compatibility notes, and usage guidelines.</p>
+      `;
+
+            // Tags
+            document.getElementById('product-tags').innerHTML = currentProduct.tags.map(tag => `
+        <span class="spec-tag" style="font-size: 0.875rem; padding: 0.5rem 1rem;">
+          ${tag}
+        </span>
+      `).join('');
+
+            // Specifications
+            const specsTable = document.getElementById('specs-table');
+            specsTable.innerHTML = Object.entries(currentProduct.specs).map(([key, value]) => `
+        <tr>
+          <td>${key.charAt(0).toUpperCase() + key.slice(1).replace(/([A-Z])/g, ' $1')}</td>
+          <td>${value}</td>
+        </tr>
+      `).join('') + `
+        <tr>
+          <td>Brand</td>
+          <td>${currentProduct.brand}</td>
+        </tr>
+        <tr>
+          <td>Performance Tier</td>
+          <td style="text-transform: capitalize;">${currentProduct.performance}</td>
+        </tr>
+      `;
+
+            // Image gallery
+            document.getElementById('main-image').innerHTML = `
+                <img src="${currentProduct.image}" alt="${currentProduct.name}" id="displayed-image" style="width: 100%; height: 100%; object-fit: cover;">
+            `;
+
+            // Thumbnails
+            document.getElementById('thumbnail-grid').innerHTML = Array(4).fill(0).map((_, i) => `
+                <div class="thumbnail ${i === 0 ? 'active' : ''}" 
+                     style="background: url('${currentProduct.image}') center/cover;"
+                     onclick="updateMainImage('${currentProduct.image}', this)">
+                </div>
+            `).join('');
+
+            // Update wishlist/compare buttons
+            updateActionButtons();
+
+            // Load related products
+            loadRelatedProducts();
+        }
+
+        // Update action buttons
+        function updateActionButtons() {
+            const wishlistBtn = document.getElementById('wishlist-btn');
+
+            if (Wishlist.has(currentProduct.id)) {
+                wishlistBtn.innerHTML = '❤️ In Wishlist';
+                wishlistBtn.style.borderColor = 'var(--neon-pink)';
+            } else {
+                wishlistBtn.innerHTML = '🤍 Wishlist';
+                wishlistBtn.style.borderColor = '';
+            }
+        }
+
+        // Quantity controls
+        function updateQuantity(delta) {
+            currentQuantity = Math.max(1, Math.min(99, currentQuantity + delta));
+            document.getElementById('quantity').textContent = currentQuantity;
+        }
+
+        // Update main image
+        function updateMainImage(src, thumb) {
+            document.getElementById('displayed-image').src = src;
+            document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+            thumb.classList.add('active');
+        }
+
+        // Add to cart
+        function addToCart() {
+            const btn = document.getElementById('add-to-cart-btn');
+            handleAddToCartClick(btn, currentProduct.id, currentQuantity, () => {
+                currentQuantity = 1;
+                document.getElementById('quantity').textContent = '1';
+            });
+        }
+
+        // Toggle wishlist
+        function toggleWishlist() {
+            Wishlist.toggle(currentProduct.id);
+            updateActionButtons();
+        }
+
+        // Tab switching
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+            event.target.classList.add('active');
+            document.getElementById(`tab-${tabName}`).classList.add('active');
+        }
+
+        // Load related products
+        function loadRelatedProducts() {
+            const relatedContainer = document.getElementById('related-products');
+            const related = PRODUCTS
+                .filter(p => p.id !== currentProduct.id && p.category === currentProduct.category)
+                .slice(0, 4);
+
+            relatedContainer.innerHTML = related.map(product => createProductCard(product)).join('');
+
+            setTimeout(() => initScrollAnimations(), 100);
+        }
+
+        // Initialize
+        loadProduct();
+    </script>
+</body>
+
+</html>

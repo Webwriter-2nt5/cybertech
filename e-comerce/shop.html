@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Shop premium gaming hardware - Graphics cards, processors, monitors, and more. Find the perfect components for your gaming PC.">
+    <title>Shop - CYBERTECH Gaming Hardware</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@700;800;900&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/main.css">
+
+    <style>
+        .shop-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+            margin-top: calc(var(--header-height) + 2rem);
+        }
+
+        .sort-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 1024px) {
+            .shop-container {
+                grid-template-columns: 1fr;
+            }
+
+            .filters-sidebar {
+                position: static !important;
+            }
+
+            #filters-sidebar {
+                display: none;
+                /* Hide default on mobile */
+            }
+
+            #filters-sidebar.active {
+                display: block;
+            }
+
+            .mobile-filter-toggle {
+                display: flex !important;
+            }
+        }
+
+        .mobile-filter-toggle {
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <div id="header-container"></div>
+
+    <div class="container">
+        <div class="shop-container">
+            <!-- Mobile Filter Toggle -->
+            <button class="btn btn-secondary mobile-filter-toggle" onclick="toggleMobileFilters()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    style="width: 20px; height: 20px;">
+                    <path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"></path>
+                </svg>
+                Show Filters
+            </button>
+
+            <!-- Filters Sidebar -->
+            <aside id="filters-sidebar">
+                <!-- Filters will be injected -->
+            </aside>
+
+            <!-- Products Area -->
+            <main>
+                <!-- Page Header -->
+                <div style="margin-bottom: 2rem;">
+                    <h1 class="section-title" id="page-title">All Products</h1>
+                    <p class="section-subtitle" id="page-subtitle">Browse our complete collection of premium gaming
+                        hardware</p>
+                </div>
+
+                <!-- Sort & View Options -->
+                <div class="sort-bar">
+                    <div style="color: var(--text-secondary);">
+                        Showing <span id="product-count">0</span> products
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                        <label for="sort-select" style="color: var(--text-secondary); font-size: 0.95rem;">Sort
+                            by:</label>
+                        <select id="sort-select" class="input select" style="width: auto; min-width: 180px;">
+                            <option value="featured">Featured</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="rating">Highest Rated</option>
+                            <option value="reviews">Most Reviewed</option>
+                            <option value="name">Name A-Z</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="grid grid-3" id="products-grid">
+                    <!-- Products will be loaded here -->
+                </div>
+
+                <!-- No Results Message -->
+                <div id="no-results" style="display: none; text-align: center; padding: 4rem 2rem;">
+                    <div style="font-size: 4rem; margin-bottom: 1rem; opacity: 0.3;">🔍</div>
+                    <h3 style="margin-bottom: 1rem;">No products found</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+                        Try adjusting your filters or search criteria
+                    </p>
+                    <button class="btn btn-primary" onclick="clearFilters()">Clear All Filters</button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div id="footer-container"></div>
+
+    <!-- Scripts -->
+    <script src="js/products.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/components.js"></script>
+    <script>
+        // Initialize page
+        document.getElementById('header-container').innerHTML = createHeader('shop');
+        document.getElementById('footer-container').innerHTML = createFooter();
+        document.getElementById('filters-sidebar').innerHTML = createFilterSidebar();
+
+        // Current filters
+        let currentFilters = {
+            category: 'all',
+            brands: [],
+            maxPrice: 2500,
+            performance: [],
+            minRating: 0,
+            inStockOnly: false,
+            sortBy: 'featured'
+        };
+
+        // Parse URL parameters
+        function parseURLParams() {
+            const urlParams = new URLSearchParams(window.location.search);
+
+            if (urlParams.has('category')) {
+                currentFilters.category = urlParams.get('category');
+                document.getElementById('filter-category').value = currentFilters.category;
+                document.getElementById('page-title').textContent = currentFilters.category;
+                document.getElementById('page-subtitle').textContent = `Explore our ${currentFilters.category.toLowerCase()} collection`;
+            }
+
+            if (urlParams.has('brand')) {
+                const brand = urlParams.get('brand');
+                currentFilters.brands = [brand];
+                const checkbox = document.querySelector(`input[value="${brand}"]`);
+                if (checkbox) checkbox.checked = true;
+            }
+        }
+
+        // Load and display products
+        function loadProducts() {
+            const productsGrid = document.getElementById('products-grid');
+            const noResults = document.getElementById('no-results');
+            const productCount = document.getElementById('product-count');
+
+            // Show loading
+            showLoadingSkeleton(productsGrid, 9);
+
+            // Simulate loading delay for smooth UX
+            setTimeout(() => {
+                const filtered = filterProducts(currentFilters);
+                productCount.textContent = filtered.length;
+
+                if (filtered.length === 0) {
+                    productsGrid.innerHTML = '';
+                    noResults.style.display = 'block';
+                } else {
+                    noResults.style.display = 'none';
+                    productsGrid.innerHTML = filtered.map(product => createProductCard(product)).join('');
+
+                    // Re-initialize animations
+                    setTimeout(() => initScrollAnimations(), 100);
+                }
+            }, 300);
+        }
+
+        // Apply filters
+        function applyFilters() {
+            // Category
+            currentFilters.category = document.getElementById('filter-category').value;
+
+            // Brands
+            const brandCheckboxes = document.querySelectorAll('.filter-brand:checked');
+            currentFilters.brands = Array.from(brandCheckboxes).map(cb => cb.value);
+
+            // Price
+            currentFilters.maxPrice = parseFloat(document.getElementById('filter-price').value);
+
+            // Performance
+            const perfCheckboxes = document.querySelectorAll('.filter-performance:checked');
+            currentFilters.performance = Array.from(perfCheckboxes).map(cb => cb.value);
+
+            // Rating
+            currentFilters.minRating = parseFloat(document.getElementById('filter-rating').value);
+
+            // In stock
+            currentFilters.inStockOnly = document.getElementById('filter-instock').checked;
+
+            // Sort
+            currentFilters.sortBy = document.getElementById('sort-select').value;
+
+            loadProducts();
+        }
+
+        // Clear all filters
+        function clearFilters() {
+            currentFilters = {
+                category: 'all',
+                brands: [],
+                maxPrice: 2500,
+                performance: [],
+                minRating: 0,
+                inStockOnly: false,
+                sortBy: 'featured'
+            };
+
+            document.getElementById('filter-category').value = 'all';
+            document.querySelectorAll('.filter-brand').forEach(cb => cb.checked = false);
+            document.getElementById('filter-price').value = 2500;
+            document.getElementById('price-value').textContent = '2500';
+            document.querySelectorAll('.filter-performance').forEach(cb => cb.checked = false);
+            document.getElementById('filter-rating').value = 0;
+            document.getElementById('filter-instock').checked = false;
+            document.getElementById('sort-select').value = 'featured';
+
+            document.getElementById('page-title').textContent = 'All Products';
+            document.getElementById('page-subtitle').textContent = 'Browse our complete collection of premium gaming hardware';
+
+            loadProducts();
+        }
+
+        // Price slider update
+        const priceSlider = document.getElementById('filter-price');
+        const priceValue = document.getElementById('price-value');
+        priceSlider.addEventListener('input', (e) => {
+            priceValue.textContent = e.target.value;
+        });
+
+        // Sort change
+        document.getElementById('sort-select').addEventListener('change', (e) => {
+            currentFilters.sortBy = e.target.value;
+            loadProducts();
+        });
+
+        // Toggle mobile filters
+        function toggleMobileFilters() {
+            const sidebar = document.getElementById('filters-sidebar');
+            const btn = document.querySelector('.mobile-filter-toggle');
+
+            sidebar.classList.toggle('active');
+
+            if (sidebar.classList.contains('active')) {
+                btn.innerHTML = `
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 20px; height: 20px;">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                    Hide Filters
+                `;
+            } else {
+                btn.innerHTML = `
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 20px; height: 20px;">
+                        <path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"></path>
+                    </svg>
+                    Show Filters
+                `;
+            }
+        }
+
+        // Initialize
+        parseURLParams();
+        loadProducts();
+    </script>
+</body>
+
+</html>

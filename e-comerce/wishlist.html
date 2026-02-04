@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your wishlist - Save your favorite products">
+    <title>Wishlist - CYBERTECH</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@700;800;900&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <div id="header-container"></div>
+
+    <div class="container">
+        <div style="margin-top: calc(var(--header-height) + 2rem); margin-bottom: 3rem;">
+            <h1 class="section-title" style="margin-bottom: 0.5rem;">Your Wishlist ❤️</h1>
+            <p class="section-subtitle">Save your favorite products for later</p>
+        </div>
+
+        <div class="grid grid-4" id="wishlist-items">
+            <!-- Wishlist items will be loaded here -->
+        </div>
+
+        <!-- Empty Wishlist Message -->
+        <div id="empty-wishlist" style="display: none; text-align: center; padding: 4rem 2rem;">
+            <div style="font-size: 5rem; margin-bottom: 1rem; opacity: 0.3;">🤍</div>
+            <h2 style="margin-bottom: 1rem;">Your wishlist is empty</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+                Start adding products you love to your wishlist
+            </p>
+            <a href="shop.html" class="btn btn-primary btn-lg">Browse Products</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div id="footer-container"></div>
+
+    <!-- Scripts -->
+    <script src="js/products.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/components.js"></script>
+    <script>
+        // Initialize page
+        document.getElementById('header-container').innerHTML = createHeader();
+        document.getElementById('footer-container').innerHTML = createFooter();
+
+        // Load wishlist
+        function loadWishlist() {
+            const wishlistContainer = document.getElementById('wishlist-items');
+            const emptyWishlist = document.getElementById('empty-wishlist');
+
+            if (Wishlist.items.length === 0) {
+                wishlistContainer.style.display = 'none';
+                emptyWishlist.style.display = 'block';
+                return;
+            }
+
+            wishlistContainer.style.display = 'grid';
+            emptyWishlist.style.display = 'none';
+
+            wishlistContainer.innerHTML = Wishlist.items.map(productId => {
+                const product = getProduct(productId);
+                if (!product) return '';
+                return createProductCard(product);
+            }).join('');
+
+            // Re-initialize animations
+            setTimeout(() => initScrollAnimations(), 100);
+        }
+
+        // Initialize
+        loadWishlist();
+
+        // Reload on wishlist update
+        const originalToggle = Wishlist.toggle;
+        Wishlist.toggle = function (productId) {
+            originalToggle.call(Wishlist, productId);
+            loadWishlist();
+        };
+    </script>
+</body>
+
+</html>

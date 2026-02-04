@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse all product categories">
+    <title>Categories - CYBERTECH</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@700;800;900&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <div id="header-container"></div>
+
+    <div class="container">
+        <div style="margin-top: calc(var(--header-height) + 2rem); margin-bottom: 3rem; text-align: center;">
+            <h1 class="section-title" style="margin-bottom: 1rem;">Product Categories</h1>
+            <p class="section-subtitle">Browse by category to find the perfect components for your build</p>
+        </div>
+
+        <div class="grid grid-3" id="categories-grid">
+            <!-- Categories will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div id="footer-container"></div>
+
+    <!-- Scripts -->
+    <script src="js/products.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/components.js"></script>
+    <script>
+        // Initialize page
+        document.getElementById('header-container').innerHTML = createHeader('categories');
+        document.getElementById('footer-container').innerHTML = createFooter();
+
+        // Load categories
+        const categoriesGrid = document.getElementById('categories-grid');
+        CATEGORIES.forEach(category => {
+            categoriesGrid.innerHTML += createCategoryCard(category);
+        });
+
+        // Re-initialize animations
+        setTimeout(() => initScrollAnimations(), 100);
+    </script>
+</body>
+
+</html>

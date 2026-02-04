@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact CYBERTECH - Get in touch with our team">
+    <title>Contact Us - CYBERTECH</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@700;800;900&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <div id="header-container"></div>
+
+    <div class="container">
+        <div style="margin-top: calc(var(--header-height) + 2rem); margin-bottom: 4rem;">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <h1 class="section-title" style="margin-bottom: 1rem;">Get In Touch</h1>
+                <p class="section-subtitle">Have questions? We're here to help!</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;">
+                <!-- Contact Form -->
+                <div class="card">
+                    <h2 style="margin-bottom: 2rem;">Send Us a Message</h2>
+
+                    <form id="contact-form" onsubmit="handleSubmit(event)">
+                        <div class="input-group">
+                            <label class="input-label" for="name">Name *</label>
+                            <input type="text" id="name" class="input" placeholder="Your name" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label" for="email">Email *</label>
+                            <input type="email" id="email" class="input" placeholder="your.email@example.com" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label" for="subject">Subject *</label>
+                            <select id="subject" class="input select" required>
+                                <option value="">Select a subject</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="support">Technical Support</option>
+                                <option value="orders">Order Question</option>
+                                <option value="partnership">Partnership</option>
+                                <option value="feedback">Feedback</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label" for="message">Message *</label>
+                            <textarea id="message" class="input" placeholder="Tell us how we can help..."
+                                required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            Send Message →
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <div class="card card-glass" style="margin-bottom: 2rem;">
+                        <h3 style="margin-bottom: 1.5rem;">Contact Information</h3>
+
+                        <div style="display: flex; align-items: start; gap: 1rem; margin-bottom: 1.5rem;">
+                            <div style="font-size: 1.5rem;">📧</div>
+                            <div>
+                                <div style="font-weight: 600; margin-bottom: 0.25rem;">Email</div>
+                                <a href="mailto:support@cybertech.demo" style="color: var(--text-accent);">
+                                    support@cybertech.demo
+                                </a>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; align-items: start; gap: 1rem; margin-bottom: 1.5rem;">
+                            <div style="font-size: 1.5rem;">📞</div>
+                            <div>
+                                <div style="font-weight: 600; margin-bottom: 0.25rem;">Phone</div>
+                                <a href="tel:+1234567890" style="color: var(--text-accent);">
+                                    +1 (234) 567-890
+                                </a>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; align-items: start; gap: 1rem; margin-bottom: 1.5rem;">
+                            <div style="font-size: 1.5rem;">💬</div>
+                            <div>
+                                <div style="font-weight: 600; margin-bottom: 0.25rem;">Live Chat</div>
+                                <div style="color: var(--text-secondary);">
+                                    Available 24/7
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; align-items: start; gap: 1rem;">
+                            <div style="font-size: 1.5rem;">📍</div>
+                            <div>
+                                <div style="font-weight: 600; margin-bottom: 0.25rem;">Address</div>
+                                <div style="color: var(--text-secondary);">
+                                    123 Tech Street<br>
+                                    Silicon Valley, CA 94000<br>
+                                    United States
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card card-glass">
+                        <h3 style="margin-bottom: 1.5rem;">Business Hours</h3>
+
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+                            <span style="color: var(--text-secondary);">Monday - Friday</span>
+                            <span>9:00 AM - 6:00 PM</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+                            <span style="color: var(--text-secondary);">Saturday</span>
+                            <span>10:00 AM - 4:00 PM</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: var(--text-secondary);">Sunday</span>
+                            <span style="color: var(--text-muted);">Closed</span>
+                        </div>
+
+                        <div style="
+              margin-top: 1.5rem;
+              padding: 1rem;
+              background: rgba(16, 185, 129, 0.1);
+              border: 1px solid rgba(16, 185, 129, 0.3);
+              border-radius: var(--radius-md);
+              color: var(--neon-green);
+              text-align: center;
+              font-weight: 600;
+            ">
+                            Online Support: 24/7
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div style="margin-top: 4rem;">
+                <h2 class="section-title text-center" style="margin-bottom: 3rem;">Frequently Asked Questions</h2>
+
+                <div style="max-width: 800px; margin: 0 auto;">
+                    <div class="card" style="margin-bottom: 1rem;">
+                        <h4 style="margin-bottom: 0.75rem;">What payment methods do you accept?</h4>
+                        <p style="color: var(--text-secondary);">
+                            We accept all major credit cards, PayPal, and cryptocurrency. All transactions are secured
+                            with industry-standard encryption.
+                        </p>
+                    </div>
+
+                    <div class="card" style="margin-bottom: 1rem;">
+                        <h4 style="margin-bottom: 0.75rem;">How long does shipping take?</h4>
+                        <p style="color: var(--text-secondary);">
+                            Standard shipping takes 3-5 business days. Express shipping (1-2 days) is available. Free
+                            shipping on orders over $150.
+                        </p>
+                    </div>
+
+                    <div class="card" style="margin-bottom: 1rem;">
+                        <h4 style="margin-bottom: 0.75rem;">What is your return policy?</h4>
+                        <p style="color: var(--text-secondary);">
+                            We offer a 30-day return policy on most items. Products must be in original condition with
+                            all packaging and accessories.
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <h4 style="margin-bottom: 0.75rem;">Do you offer technical support?</h4>
+                        <p style="color: var(--text-secondary);">
+                            Yes! Our team of PC experts is available 24/7 to help with compatibility questions,
+                            installation guidance, and troubleshooting.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div id="footer-container"></div>
+
+    <!-- Scripts -->
+    <script src="js/products.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/components.js"></script>
+    <script>
+        // Initialize page
+        document.getElementById('header-container').innerHTML = createHeader('contact');
+        document.getElementById('footer-container').innerHTML = createFooter();
+
+        // Handle form submission
+        function handleSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+
+            alert(`✅ Demo Mode: Message Received!\n\nThank you, ${name}! In a real application, your message would be sent to our team.\n\nSubject: ${subject}\nEmail: ${email}`);
+
+            // Reset form
+            document.getElementById('contact-form').reset();
+        }
+
+        // Re-initialize animations
+        setTimeout(() => initScrollAnimations(), 100);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Admin Dashboard - CYBERTECH">
+    <title>Admin Dashboard - CYBERTECH</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/main.css">
+
+    <style>
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            backdrop-filter: blur(20px);
+            transition: var(--transition-base);
+        }
+
+        .stat-card:hover {
+            border-color: rgba(0, 240, 255, 0.3);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-change {
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .stat-change.positive {
+            color: var(--neon-green);
+        }
+
+        .stat-change.negative {
+            color: var(--neon-pink);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table thead {
+            background: var(--bg-secondary);
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .data-table th {
+            color: var(--text-accent);
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .data-table tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .status-active {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--neon-green);
+        }
+
+        .status-pending {
+            background: rgba(251, 191, 36, 0.2);
+            color: #fbbf24;
+        }
+
+        .status-out {
+            background: rgba(255, 0, 110, 0.2);
+            color: var(--neon-pink);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <div id="header-container"></div>
+
+    <div class="container">
+        <div style="margin-top: calc(var(--header-height) + 2rem); margin-bottom: 3rem;">
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem;">
+                <div>
+                    <h1 class="section-title" style="margin-bottom: 0.5rem;">Admin Dashboard</h1>
+                    <p class="section-subtitle">Overview of store performance and metrics</p>
+                </div>
+                <button class="btn btn-primary">
+                    📊 Generate Report
+                </button>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div style="font-size: 2rem; margin-bottom: 0.75rem;">💰</div>
+                    <div class="stat-value">$127.5K</div>
+                    <div class="stat-label">Total Revenue</div>
+                    <div class="stat-change positive">↑ 23.5% from last month</div>
+                </div>
+
+                <div class="stat-card">
+                    <div style="font-size: 2rem; margin-bottom: 0.75rem;">🛒</div>
+                    <div class="stat-value">1,247</div>
+                    <div class="stat-label">Total Orders</div>
+                    <div class="stat-change positive">↑ 12.3% from last month</div>
+                </div>
+
+                <div class="stat-card">
+                    <div style="font-size: 2rem; margin-bottom: 0.75rem;">👥</div>
+                    <div class="stat-value">8,432</div>
+                    <div class="stat-label">Active Users</div>
+                    <div class="stat-change positive">↑ 8.1% from last month</div>
+                </div>
+
+                <div class="stat-card">
+                    <div style="font-size: 2rem; margin-bottom: 0.75rem;">📦</div>
+                    <div class="stat-value">526</div>
+                    <div class="stat-label">Products Listed</div>
+                    <div class="stat-change positive">↑ 15 new this week</div>
+                </div>
+            </div>
+
+            <!-- Recent Orders -->
+            <div class="card" style="margin-bottom: 2rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h3>Recent Orders</h3>
+                    <button class="btn btn-secondary btn-sm">View All</button>
+                </div>
+
+                <div style="overflow-x: auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Product</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="color: var(--text-accent); font-weight: 600;">#ORD-1247</td>
+                                <td>John Smith</td>
+                                <td>NVIDIA RTX 4090 Ti</td>
+                                <td style="font-weight: 700;">$1,899.99</td>
+                                <td><span class="status-badge status-active">Shipped</span></td>
+                                <td>2024-01-28</td>
+                            </tr>
+                            <tr>
+                                <td style="color: var(--text-accent); font-weight: 600;">#ORD-1246</td>
+                                <td>Sarah Johnson</td>
+                                <td>AMD Ryzen 9 7950X3D</td>
+                                <td style="font-weight: 700;">$599.99</td>
+                                <td><span class="status-badge status-active">Delivered</span></td>
+                                <td>2024-01-27</td>
+                            </tr>
+                            <tr>
+                                <td style="color: var(--text-accent); font-weight: 600;">#ORD-1245</td>
+                                <td>Mike Chen</td>
+                                <td>ASUS ROG Swift OLED</td>
+                                <td style="font-weight: 700;">$1,299.99</td>
+                                <td><span class="status-badge status-pending">Processing</span></td>
+                                <td>2024-01-27</td>
+                            </tr>
+                            <tr>
+                                <td style="color: var(--text-accent); font-weight: 600;">#ORD-1244</td>
+                                <td>Emily Davis</td>
+                                <td>Corsair K70 RGB PRO</td>
+                                <td style="font-weight: 700;">$179.99</td>
+                                <td><span class="status-badge status-active">Shipped</span></td>
+                                <td>2024-01-26</td>
+                            </tr>
+                            <tr>
+                                <td style="color: var(--text-accent); font-weight: 600;">#ORD-1243</td>
+                                <td>Alex Turner</td>
+                                <td>Samsung 990 PRO SSD</td>
+                                <td style="font-weight: 700;">$179.99</td>
+                                <td><span class="status-badge status-active">Delivered</span></td>
+                                <td>2024-01-26</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Top Products & Low Stock -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                <!-- Top Products -->
+                <div class="card">
+                    <h3 style="margin-bottom: 1.5rem;">Top Selling Products</h3>
+
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: var(--bg-glass); border-radius: var(--radius-md);">
+                            <div>
+                                <div style="font-weight: 600; margin-bottom: 0.25rem;">RTX 4090 Ti</div>
+                                <div style="color: var(--text-muted); font-size: 0.875rem;">347 sold</div>
+                            </div>
+                            <div style="font-weight: 700; color: var(--neon-green);">$658.5K</div>
+                        </div>
+
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: var(--bg-glass); border-radius: var(--radius-md);">
+                            <div>
+                                <div style="font-weight: 600; margin-bottom: 0.25rem;">Ryzen 9 7950X3D</div>
+                                <div style="color: var(--text-muted); font-size: 0.875rem;">289 sold</div>
+                            </div>
+                            <div style="font-weight: 700; color: var(--neon-green);">$173.4K</div>
+                        </div>
+
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: var(--bg-glass); border-radius: var(--radius-md);">
+                            <div>
+                                <div style="font-weight: 600; margin-bottom: 0.25rem;">Logitech G Pro X</div>
+                                <div style="color: var(--text-muted); font-size: 0.875rem;">567 sold</div>
+                            </div>
+                            <div style="font-weight: 700; color: var(--neon-green);">$90.7K</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Low Stock Alert -->
+                <div class="card">
+                    <h3 style="margin-bottom: 1.5rem;">Low Stock Alert 🚨</h3>
+
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: rgba(255, 0, 110, 0.05); border: 1px solid rgba(255, 0, 110, 0.2); border-radius: var(--radius-md);">
+                            <div>
+                                <div style="font-weight: 600; margin-bottom: 0.25rem;">RTX 4070 Super</div>
+                                <div style="color: var(--text-muted); font-size: 0.875rem;">Graphics Cards</div>
+                            </div>
+                            <div style="font-weight: 700; color: var(--neon-pink);">3 left</div>
+                        </div>
+
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: rgba(251, 191, 36, 0.05); border: 1px solid rgba(251, 191, 36, 0.2); border-radius: var(--radius-md);">
+                            <div>
+                                <div style="font-weight: 600; margin-bottom: 0.25rem;">i9-14900KS</div>
+                                <div style="color: var(--text-muted); font-size: 0.875rem;">Processors</div>
+                            </div>
+                            <div style="font-weight: 700; color: #fbbf24;">8 left</div>
+                        </div>
+
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: rgba(251, 191, 36, 0.05); border: 1px solid rgba(251, 191, 36, 0.2); border-radius: var(--radius-md);">
+                            <div>
+                                <div style="font-weight: 600; margin-bottom: 0.25rem;">Trident Z5 RGB</div>
+                                <div style="color: var(--text-muted); font-size: 0.875rem;">Memory</div>
+                            </div>
+                            <div style="font-weight: 700; color: #fbbf24;">12 left</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Demo Notice -->
+            <div class="card card-glass" style="
+        text-align: center;
+        padding: 2rem;
+        border: 2px solid rgba(0, 240, 255, 0.3);
+      ">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">🎨</div>
+                <h3 style="margin-bottom: 1rem;">Admin Dashboard Mockup</h3>
+                <p style="color: var(--text-secondary); line-height: 1.8;">
+                    This is a demo admin dashboard showcasing potential backend features for an e-commerce platform.
+                    All data shown is simulated for demonstration purposes.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div id="footer-container"></div>
+
+    <!-- Scripts -->
+    <script src="js/products.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/components.js"></script>
+    <script>
+        // Initialize page
+        document.getElementById('header-container').innerHTML = createHeader();
+        document.getElementById('footer-container').innerHTML = createFooter();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tech guides, reviews, and gaming hardware insights">
+    <title>Tech Blog - CYBERTECH</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@700;800;900&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <div id="header-container"></div>
+
+    <div class="container">
+        <div style="margin-top: calc(var(--header-height) + 2rem); margin-bottom: 3rem; text-align: center;">
+            <h1 class="section-title" style="margin-bottom: 1rem;">Tech Guides & Reviews</h1>
+            <p class="section-subtitle">Expert insights on gaming hardware, PC building, and tech trends</p>
+        </div>
+
+        <div class="grid grid-3" id="blog-posts-grid">
+            <!-- Blog posts will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div id="footer-container"></div>
+
+    <!-- Scripts -->
+    <script src="js/products.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/components.js"></script>
+    <script>
+        // Initialize page
+        document.getElementById('header-container').innerHTML = createHeader('blog');
+        document.getElementById('footer-container').innerHTML = createFooter();
+
+        // Load blog posts
+        const blogGrid = document.getElementById('blog-posts-grid');
+        BLOG_POSTS.forEach(post => {
+            blogGrid.innerHTML += createBlogCard(post);
+        });
+
+        // Re-initialize animations
+        setTimeout(() => initScrollAnimations(), 100);
+    </script>
+</body>
+
+</html>

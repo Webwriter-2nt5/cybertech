@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="CYBERTECH - Premium gaming hardware store featuring cutting-edge graphics cards, processors, monitors, and PC components. Build your dream gaming rig.">
+  <meta name="keywords"
+    content="gaming hardware, graphics cards, processors, gaming PC, computer components, PC building">
+  <title>CYBERTECH - Premium Gaming Hardware Store</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@700;800;900&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+  <!-- Header will be injected -->
+  <div id="header-container"></div>
+
+  <!-- Hero Section -->
+  <div id="hero-container"></div>
+
+  <!-- Featured Categories -->
+  <section class="section" data-heading="CATEGORIES">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Shop by Category</h2>
+        <p class="section-subtitle">Explore our curated collection of premium PC components</p>
+      </div>
+
+      <div class="grid grid-4" id="categories-grid" style="margin-bottom: 2rem;">
+        <!-- Categories will be loaded here -->
+      </div>
+
+      <div style="text-align: center;">
+        <a href="categories.html" class="btn btn-secondary">View All Categories</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="section" style="background: var(--bg-secondary);" data-heading="DEALS">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Hot Deals 🔥</h2>
+        <p class="section-subtitle">Limited time offers on premium hardware</p>
+      </div>
+
+      <div class="grid grid-4" id="featured-products">
+        <!-- Featured products will be loaded here -->
+      </div>
+
+      <div style="text-align: center; margin-top: 2rem;">
+        <a href="shop.html" class="btn btn-primary btn-lg">Shop All Products →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Builds -->
+  <section class="section" id="featured-builds" data-heading="BUILDS">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Complete Build Setups</h2>
+        <p class="section-subtitle">Pre-configured systems optimized for performance</p>
+      </div>
+
+      <div class="grid grid-3" id="builds-grid">
+        <!-- Builds will be loaded here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="section" style="background: var(--bg-secondary);" data-heading="CYBER">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Why Choose CYBERTECH?</h2>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card card-glass text-center animate-on-scroll">
+          <div style="font-size: 3rem; margin-bottom: 1rem;">🚀</div>
+          <h3 style="margin-bottom: 1rem;">Premium Quality</h3>
+          <p style="color: var(--text-secondary);">
+            Only the best components from trusted brands. Every product is verified for authenticity and performance.
+          </p>
+        </div>
+
+        <div class="card card-glass text-center animate-on-scroll">
+          <div style="font-size: 3rem; margin-bottom: 1rem;">⚡</div>
+          <h3 style="margin-bottom: 1rem;">Fast Shipping</h3>
+          <p style="color: var(--text-secondary);">
+            Free express shipping on orders over $150. Get your hardware delivered in 2-3 business days.
+          </p>
+        </div>
+
+        <div class="card card-glass text-center animate-on-scroll">
+          <div style="font-size: 3rem; margin-bottom: 1rem;">🛡️</div>
+          <h3 style="margin-bottom: 1rem;">Extended Warranty</h3>
+          <p style="color: var(--text-secondary);">
+            All products include manufacturer warranty plus optional extended coverage for peace of mind.
+          </p>
+        </div>
+
+        <div class="card card-glass text-center animate-on-scroll">
+          <div style="font-size: 3rem; margin-bottom: 1rem;">💬</div>
+          <h3 style="margin-bottom: 1rem;">Expert Support</h3>
+          <p style="color: var(--text-secondary);">
+            24/7 customer support from PC building experts. Get help with compatibility and installation.
+          </p>
+        </div>
+
+        <div class="card card-glass text-center animate-on-scroll">
+          <div style="font-size: 3rem; margin-bottom: 1rem;">💰</div>
+          <h3 style="margin-bottom: 1rem;">Best Prices</h3>
+          <p style="color: var(--text-secondary);">
+            Competitive pricing with price match guarantee. Save more with bundle deals and promotions.
+          </p>
+        </div>
+
+        <div class="card card-glass text-center animate-on-scroll">
+          <div style="font-size: 3rem; margin-bottom: 1rem;">🔄</div>
+          <h3 style="margin-bottom: 1rem;">Easy Returns</h3>
+          <p style="color: var(--text-secondary);">
+            30-day return policy with no questions asked. Free return shipping on all eligible items.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest Tech Guides -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Latest Tech Guides</h2>
+        <p class="section-subtitle">Expert reviews, tutorials, and gaming hardware insights</p>
+      </div>
+
+      <div class="grid grid-3" id="blog-posts">
+        <!-- Blog posts will be loaded here -->
+      </div>
+
+      <div style="text-align: center; margin-top: 2rem;">
+        <a href="blog.html" class="btn btn-outline">Read More Articles →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="section" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="card card-glass" style="max-width: 800px; margin: 0 auto; text-align: center; padding: 3rem 2rem;">
+        <h2 style="margin-bottom: 1rem;">Stay Updated</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 2rem; font-size: 1.125rem;">
+          Subscribe to our newsletter for exclusive deals, new product launches, and expert PC building tips.
+        </p>
+
+        <div style="display: flex; gap: 1rem; max-width: 500px; margin: 0 auto; flex-wrap: wrap;">
+          <input type="email" class="input" placeholder="Enter your email" style="flex: 1; min-width: 250px;">
+          <button class="btn btn-primary">Subscribe</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer will be injected -->
+  <div id="footer-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/products.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+    // Initialize page
+    document.getElementById('header-container').innerHTML = createHeader('home');
+    document.getElementById('hero-container').innerHTML = createHeroBanner();
+    document.getElementById('footer-container').innerHTML = createFooter();
+
+    // Load categories (show first 8)
+    const categoriesGrid = document.getElementById('categories-grid');
+    CATEGORIES.slice(0, 8).forEach(category => {
+      categoriesGrid.innerHTML += createCategoryCard(category);
+    });
+
+    // Load featured products (hot deals, sales, new)
+    const featuredProducts = document.getElementById('featured-products');
+    const hotProducts = PRODUCTS.filter(p => p.badge === 'hot' || p.badge === 'sale' || p.badge === 'new').slice(0, 8);
+    hotProducts.forEach(product => {
+      featuredProducts.innerHTML += createProductCard(product);
+    });
+
+    // Load featured builds
+    const buildsGrid = document.getElementById('builds-grid');
+    FEATURED_BUILDS.forEach(build => {
+      buildsGrid.innerHTML += createFeaturedBuildCard(build);
+    });
+
+    // Load blog posts
+    const blogPosts = document.getElementById('blog-posts');
+    BLOG_POSTS.forEach(post => {
+      blogPosts.innerHTML += createBlogCard(post);
+    });
+
+    // Re-initialize scroll animations after content load
+    setTimeout(() => {
+      initScrollAnimations();
+    }, 100);
+  </script>
+</body>
+
+</html>
